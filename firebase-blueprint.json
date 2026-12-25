@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private authenticated user account metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "User career profile, education, skills, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 200 },
+        "about": { "type": "string", "maxLength": 2000 },
+        "education": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 160 },
+        "experienceLevel": { "type": "string", "enum": ["Student", "Fresher", "Entry-level", "Mid-level", "Senior", "Executive"] },
+        "currentRole": { "type": "string", "maxLength": 120 },
+        "currentDomain": { "type": "string", "maxLength": 120 },
+        "targetDomain": { "type": "string", "maxLength": 120 },
+        "targetRole": { "type": "string", "maxLength": 120 },
+        "preferredIndustries": { "type": "string", "maxLength": 400 },
+        "preferredLocation": { "type": "string", "maxLength": 120 },
+        "remotePreference": { "type": "string", "enum": ["Any", "Remote", "Hybrid", "On-site"] },
+        "githubURL": { "type": "string", "maxLength": 500 },
+        "linkedinURL": { "type": "string", "maxLength": 500 },
+        "portfolioURL": { "type": "string", "maxLength": 500 },
+        "programmingLanguages": { "type": "array", "description": "Bounded list of programming languages." },
+        "frameworks": { "type": "array", "description": "Bounded list of frameworks and libraries." },
+        "tools": { "type": "array", "description": "Bounded list of developer tools." },
+        "databases": { "type": "array", "description": "Bounded list of databases." },
+        "cloudSkills": { "type": "array", "description": "Bounded list of cloud platforms and skills." },
+        "certifications": { "type": "array", "description": "Bounded list of certifications." },
+        "projects": { "type": "array", "description": "Bounded list of technical projects." },
+        "skills": { "type": "array", "description": "Bounded list of up to 60 user skills." },
+        "softSkills": { "type": "array", "description": "Bounded list of up to 30 soft skills." },
+        "languages": { "type": "array", "description": "Bounded list of up to 20 spoken languages." },
+        "jobTypes": { "type": "array", "description": "Bounded list of preferred job types." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "updatedAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "User UI theme, notification, and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "emailNotifications": { "type": "boolean" },
+        "applicationReminders": { "type": "boolean" },
+        "learningReminders": { "type": "boolean" },
+        "jobRecommendations": { "type": "boolean" },
+        "shareContextWithAI": { "type": "boolean" },
+        "careerInterests": { "type": "string", "maxLength": 400 },
+        "locationPreference": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "theme", "updatedAt"]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Uploaded resume metadata and compact extracted text.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "extractedText": { "type": "string", "maxLength": 25000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "fileName", "mimeType", "sizeBytes", "extractedText", "uploadedAt"]
+    },
+    "ResumeAnalysis": {
+      "title": "ResumeAnalysis",
+      "description": "Structured AI-estimated resume evaluation against a target tech role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resumeId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "targetDomain": { "type": "string", "maxLength": 160 },
+        "targetRole": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "candidateName": { "type": "string", "maxLength": 120 },
+        "matchScore": { "type": "number" },
+        "technicalSkillsScore": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "educationMatch": { "type": "string", "maxLength": 120 },
+        "experienceMatch": { "type": "string", "maxLength": 120 },
+        "educationScore": { "type": "number" },
+        "experienceScore": { "type": "number" },
+        "matchedSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "programmingLanguages": { "type": "array" },
+        "frameworks": { "type": "array" },
+        "developerTools": { "type": "array" },
+        "databases": { "type": "array" },
+        "cloudTechnologies": { "type": "array" },
+        "certifications": { "type": "array" },
+        "projects": { "type": "array" },
+        "softSkills": { "type": "array" },
+        "projectQualitySuggestions": { "type": "array" },
+        "strengths": { "type": "array" },
+        "weaknesses": { "type": "array" },
+        "missingSections": { "type": "array" },
+        "suggestedKeywords": { "type": "array" },
+        "atsSuggestions": { "type": "array" },
+        "improvementSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "targetRole", "matchScore", "summary", "createdAt"]
+    },
+    "SkillRoadmap": {
+      "title": "SkillRoadmap",
+      "description": "Skill gap analysis and personalized weekly learning roadmap for tech roles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetDomain": { "type": "string", "maxLength": 160 },
+        "targetRole": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "experienceLevel": { "type": "string", "maxLength": 60 },
+        "readinessScore": { "type": "number" },
+        "overallLevel": { "type": "string", "maxLength": 80 },
+        "matchedSkills": { "type": "array" },
+        "essentialSkills": { "type": "array" },
+        "optionalSkills": { "type": "array" },
+        "certifications": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "prioritySkills": { "type": "array" },
+        "learningRoadmap": { "type": "array" },
+        "skillStatuses": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "targetRole", "readinessScore", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A job listing bookmarked by the user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "jobType": { "type": "string", "maxLength": 60 },
+        "workMode": { "type": "string", "maxLength": 60 },
+        "externalURL": { "type": "string", "maxLength": 1000 },
+        "matchScore": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "jobTitle", "company", "savedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Tracked job or internship application.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "jobType": { "type": "string", "maxLength": 60 },
+        "workMode": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Saved", "Applied", "Interview", "Offer", "Rejected"] },
+        "appliedDate": { "type": "string", "maxLength": 40 },
+        "interviewDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "externalURL": { "type": "string", "maxLength": 1000 },
+        "matchScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "jobTitle", "company", "status", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "AI Career Assistant conversation session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "contextAuthorized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "contextAuthorized", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a ChatSession.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "message": { "type": "string", "maxLength": 16000 },
+        "sources": { "type": "array" },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "sessionId", "role", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private authenticated user document."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "User career profile subcollection."
+    },
+    "/users/{userId}/settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "User preferences and privacy settings."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/Resume" },
+      "description": "Uploaded resume metadata and extracted text."
+    },
+    "/users/{userId}/resumeAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ResumeAnalysis" },
+      "description": "AI-estimated resume analyses."
+    },
+    "/users/{userId}/skillRoadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/SkillRoadmap" },
+      "description": "Skill gap analyses and learning roadmaps."
+    },
+    "/users/{userId}/savedJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Saved jobs."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Tracked job applications."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "AI Career Assistant chat sessions."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside an AI Career Assistant session."
+    }
+  }
+}

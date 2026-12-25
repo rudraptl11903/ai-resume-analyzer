@@ -1,0 +1,6 @@
+{
+  "name": "AI Career Platform",
+  "description": "Analyze. Match. Get Hired. An AI-powered career workspace for resume analysis, skill gap roadmaps, job discovery, application tracking, and career coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
